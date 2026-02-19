@@ -1,14 +1,18 @@
 "use client";
 
-import { useState } from "react";
-import { useSearchParams, useRouter } from "next/navigation";
+import { useState, useEffect } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import Swal from "sweetalert2";
 
 export default function OTPPage() {
   const [otp, setOtp] = useState("");
+  const [phone, setPhone] = useState<string | null>(null);
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const phone = searchParams.get("phone");
+
+  useEffect(() => {
+    const searchParams = useSearchParams();
+    setPhone(searchParams.get("phone"));
+  }, []);
 
   const correctOTP = "123456"; // Simulated OTP
 
@@ -36,7 +40,7 @@ export default function OTPPage() {
       <div className="w-full max-w-md p-8 bg-white rounded-3xl shadow-lg">
         <h2 className="text-2xl font-bold text-center mb-4">Verify OTP</h2>
         <p className="text-center text-gray-600 mb-6">
-          Enter the 6-digit OTP sent to <strong>{phone}</strong>
+          Enter the 6-digit OTP sent to <strong>{phone ?? "your phone"}</strong>
         </p>
         <form onSubmit={handleVerify} className="space-y-5">
           <input
